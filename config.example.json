@@ -1,0 +1,6 @@
+{
+  "vault_path": "/Volumes/helii",
+  "jwt_secret": "replace-this-with-a-random-secret-before-use",
+  "jwt_expire_minutes": 480,
+  "app_port": 8000
+}

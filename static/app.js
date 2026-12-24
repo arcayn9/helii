@@ -36,7 +36,7 @@ const api = {
       },
       ...(body != null ? { body: JSON.stringify(body) } : {}),
     };
-    const r = await fetch(`/api${path}`, opts);
+    const r = await fetch(`./api${path}`, opts);
     if (r.status === 401 && !options.keepSessionOn401) { logout(); return null; }
     if (r.status === 503) { S.vaultOk = false; renderApp(); return null; }
     S.vaultOk = true;

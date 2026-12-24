@@ -1,0 +1,34 @@
+# COPY . . may include only these application files.
+**
+!requirements.txt
+!config.example.json
+!config.py
+!main.py
+!setup.py
+!start.sh
+!models/__init__.py
+!models/document.py
+!models/user.py
+!routers/__init__.py
+!routers/admin.py
+!routers/auth.py
+!routers/documents.py
+!services/__init__.py
+!services/auth_service.py
+!services/document_store.py
+!services/encryption.py
+!services/vault.py
+!static/index.html
+!static/style.css
+!static/app.js
+
+# Also support checkouts with locally vendored editor assets.
+!static/vendor/easymde.min.css
+!static/vendor/easymde.min.js
+!static/vendor/marked.min.js
+!static/vendor/font-awesome.min.css
+!static/vendor/fonts/fontawesome-webfont.eot
+!static/vendor/fonts/fontawesome-webfont.svg
+!static/vendor/fonts/fontawesome-webfont.ttf
+!static/vendor/fonts/fontawesome-webfont.woff
+!static/vendor/fonts/fontawesome-webfont.woff2

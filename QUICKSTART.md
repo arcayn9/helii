@@ -150,6 +150,20 @@ Then open:
 http://localhost:8000
 ```
 
+## Serving hélii at `/helii/` on the Dell
+
+Once hélii is reachable at `127.0.0.1:8001`, run this command on the Dell.
+
+```bash
+sudo tailscale serve --bg --https=443 --set-path=/helii http://127.0.0.1:8001
+```
+
+Open `https://<dell-hostname>.<tailnet>.ts.net/helii/`. Opening `/helii` also works. Serve strips the mount path, so FastAPI still receives `/static/…` and `/api/…`. The Mac can keep using `http://localhost:8000/`. [Tailscale Serve reference](https://tailscale.com/docs/reference/tailscale-cli/serve)
+
+For Docker bridge networking, run `uvicorn main:app --host 0.0.0.0 --port 8000` inside the container and publish `127.0.0.1:8001:8000` on the host. Mount `/etc/helii/config.json` read-only at `/app/config.json` and the unlocked journal at `/data/vault`. Set `vault_path` in the mounted config to `/data/vault`.
+
+hélii stores its login token in browser `localStorage`. HTTPS apps on the same hostname and port share that storage across paths, so scripts in a sibling app can read the token. You can keep hélii at `/` on a dedicated HTTPS port for a separate storage origin. [MDN on localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+
 ## Daily Use
 
 Each time you want to write:

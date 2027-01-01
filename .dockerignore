@@ -23,6 +23,7 @@
 !static/app.js
 
 # Also support checkouts with locally vendored editor assets.
+!static/vendor/LICENSES.md
 !static/vendor/easymde.min.css
 !static/vendor/easymde.min.js
 !static/vendor/marked.min.js

@@ -6,16 +6,14 @@
   <title>hélii</title>
   <base href="./" />
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css" />
 </head>
 <body>
   <div id="app"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
   <template id="local-assets">
+    <link rel="stylesheet" href="./static/vendor/font-awesome.min.css" />
+    <link rel="stylesheet" href="./static/vendor/easymde.min.css" />
     <link rel="stylesheet" href="./static/style.css" />
-    <script src="./static/app.js"></script>
   </template>
   <script>
     // The proxy strips the mount path. Resolve local URLs in the browser.
@@ -27,6 +25,12 @@
     // A template keeps the preload scanner from fetching /static/ at the bare mount.
     const assets = document.getElementById('local-assets');
     document.head.append(document.importNode(assets.content, true));
+    for (const source of ['./static/vendor/marked.min.js', './static/vendor/easymde.min.js', './static/app.js']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = source;
+      document.body.append(script);
+    }
   </script>
 </body>
 </html>

@@ -141,6 +141,8 @@ Unlock vault in Cryptomator
   → Lock vault in Cryptomator
 ```
 
+On phones, hélii opens to the entry list with search and **New entry**. Open an entry to read it full-width, or tap **Edit** to write. **Entries** returns to the list, **Preview** shows rendered Markdown, and **Save & lock** returns to read-only mode. If a save fails, keep the editor open and use **Retry save**. The unsaved draft lives in the open page.
+
 ## Managing accounts (root only)
 
 From the admin page (visible to root only after login):
@@ -183,4 +185,3 @@ Paste into `config.json` → `jwt_secret`. Restart the server. All existing sess
 
 ## Known limitations
 - Body search decrypts all user documents per request — acceptable at personal journal scale
-- EasyMDE and marked.js load from CDNs, so the editor needs internet access on first page load unless those files are vendored locally

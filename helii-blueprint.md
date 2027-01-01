@@ -32,8 +32,8 @@ All data lives inside the Cryptomator vault. Locking the vault makes everything 
 | Auth tokens | python-jose | 3.3.0 | HS256 JWT |
 | Password hashing | passlib[bcrypt] | 1.7.4 | |
 | Data models | Pydantic | 2.7.0 | V2 API |
-| Markdown editor | EasyMDE | CDN | |
-| Markdown renderer | marked.js | CDN | |
+| Markdown editor | EasyMDE | Vendored in `static/vendor/` | |
+| Markdown renderer | marked.js | Vendored in `static/vendor/` | |
 | Frontend | Vanilla JS | ES2020 | No build step |
 
 ---
@@ -396,7 +396,7 @@ Cryptomator vault synced via Google Drive. Users log in from any device. Session
 | Body search reads all docs | Decrypt-then-filter per request; add metadata cache for large vaults (§11.2) |
 | Session keys lost on restart | Users must re-login after server restart |
 | No password recovery | By design — doc key is derived from password |
-| EasyMDE from CDN | Requires internet on first load; vendor to `static/` for offline use |
+| Vendored frontend libraries | Update local copies intentionally when upgrading EasyMDE or marked.js |
 
 ---
 
